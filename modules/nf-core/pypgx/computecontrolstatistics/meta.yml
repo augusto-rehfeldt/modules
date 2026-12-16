@@ -73,3 +73,27 @@ authors:
   - "@jorisvansteenbrugge"
 maintainers:
   - "@jorisvansteenbrugge"
+containers:
+  docker:
+    linux/arm64:
+      name: community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:d1d72514face1cc6
+      build_id: bd-d1d72514face1cc6_1
+      scan_id: sc-dc47a8421197762b_1
+    linux/amd64:
+      name: community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:349ca263ce922ddd
+      build_id: bd-349ca263ce922ddd_1
+      scan_id: sc-32ecde7c0b21020c_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:d4251b7787390aa5
+      build_id: bd-d4251b7787390aa5_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/81/818e2c13947c2eec4377f038b459433ae671c45045267e306b1064f883006b54/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:072033916b192272
+      build_id: bd-072033916b192272_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/69/69c93f6b3ad29843ef4890cb460726b4fa2945143044050da298a25b5b38ceef/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/pypgx/computecontrolstatistics/.conda-lock/linux_amd64-bd-349ca263ce922ddd_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/pypgx/computecontrolstatistics/.conda-lock/linux_arm64-bd-d1d72514face1cc6_1.txt

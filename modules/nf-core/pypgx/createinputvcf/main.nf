@@ -6,9 +6,9 @@ process PYPGX_CREATEINPUTVCF {
     label "process_single"
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/pypgx:0.25.0--pyh7e72e81_0':
-        'quay.io/biocontainers/pypgx:0.25.0--pyh7e72e81_0' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/69/69c93f6b3ad29843ef4890cb460726b4fa2945143044050da298a25b5b38ceef/data'
+        : 'community.wave.seqera.io/library/pypgx_numpy_pandas_python_pruned:349ca263ce922ddd'}"
 
     input:
     tuple val(meta), path(bam), path(bai)
