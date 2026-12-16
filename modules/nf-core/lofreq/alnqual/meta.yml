@@ -7,8 +7,7 @@ keywords:
   - bam
 tools:
   - "lofreq":
-      description: "A fast and sensitive variant-caller for inferring SNVs and indels
-        from next-generation sequencing data"
+      description: "A fast and sensitive variant-caller for inferring SNVs and indels from next-generation sequencing data"
       homepage: https://csb5.github.io/lofreq/
       documentation: https://csb5.github.io/lofreq/commands/
       doi: 10.1093/nar/gks918
@@ -72,3 +71,17 @@ authors:
   - "@MarieLataretu"
 maintainers:
   - "@MarieLataretu"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/lofreq_samtools:5f5a183f81583080
+      build_id: bd-5f5a183f81583080_1
+      scan_id: sc-12fc74bc32bfbc00_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/lofreq_samtools:56dc7b85f198478f
+      build_id: bd-56dc7b85f198478f_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ce/cea817ab64ec6400aeab46e9046c27506b8fb7b7bfdc3043c025c03988a2a127/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/lofreq/alnqual/.conda-lock/linux_amd64-bd-5f5a183f81583080_1.txt

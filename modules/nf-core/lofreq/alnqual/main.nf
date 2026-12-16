@@ -6,9 +6,9 @@ process LOFREQ_ALNQUAL {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/lofreq:2.1.5--py310h47ef89e_10' :
-        'quay.io/biocontainers/lofreq:2.1.5--py310h47ef89e_10' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ce/cea817ab64ec6400aeab46e9046c27506b8fb7b7bfdc3043c025c03988a2a127/data'
+        : 'community.wave.seqera.io/library/lofreq_samtools:5f5a183f81583080'}"
 
     input:
     tuple val(meta), path(bam)
