@@ -1,6 +1,5 @@
 name: "msisensorpro_baseline"
-description: MSIsensor-pro/baseline builds a baseline microsatellite file from a
-  panel of normal samples, for use with msisensor-pro/pro tumor-only MSI detection.
+description: MSIsensor-pro/baseline builds a baseline microsatellite file from a panel of normal samples, for use with msisensor-pro/pro tumor-only MSI detection.
 keywords:
   - msisensor-pro
   - baseline
@@ -9,8 +8,7 @@ keywords:
   - panel-of-normals
 tools:
   - "msisensor-pro":
-      description: Microsatellite Instability (MSI) detection using
-        high-throughput sequencing data.
+      description: Microsatellite Instability (MSI) detection using high-throughput sequencing data.
       homepage: https://github.com/xjtu-omics/msisensor-pro
       documentation: https://github.com/xjtu-omics/msisensor-pro/wiki
       tool_dev_url: https://github.com/xjtu-omics/msisensor-pro
@@ -88,3 +86,27 @@ authors:
   - "@nh13"
 maintainers:
   - "@nh13"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/msisensor-pro:1.3.0--31bc4af4e656f312
+      build_id: bd-31bc4af4e656f312_1
+      scan_id: sc-ba3c2710d55240a5_2
+    linux/arm64:
+      name: community.wave.seqera.io/library/msisensor-pro:1.3.0--dd8fd5ba4d009a4b
+      build_id: bd-dd8fd5ba4d009a4b_1
+      scan_id: sc-6a996ada97d33faa_2
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/msisensor-pro:1.3.0--f1cf37c64667fa3f
+      build_id: bd-f1cf37c64667fa3f_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f1/f18c39447b9e009d46655155aae3eb06895038baee4424da87e3b1ad229a546c/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/msisensor-pro:1.3.0--cd033f0c1921d7c9
+      build_id: bd-cd033f0c1921d7c9_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/78/78b9be849e5052505c2c7369b8c080dd0cfddb239c7f48f7a9fef65bc6e88dcd/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/msisensorpro/baseline/.conda-lock/linux_amd64-bd-31bc4af4e656f312_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/msisensorpro/baseline/.conda-lock/linux_arm64-bd-dd8fd5ba4d009a4b_1.txt
